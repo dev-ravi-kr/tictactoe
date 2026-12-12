@@ -1,5 +1,10 @@
-# PRACTICE PROJECT 1
+# TIC TAC TOE
 
-## a basic tictactoe game
+this is a basic tictactoe game written in react.
 
-[visit](https://tictactoe-teal-one.vercel.app)
+## LIVE DEPLOYEMENT
+[visit](https://tictactoe-teal-one.vercel.app) the live preview of the website deployed it on vercel
+
+
+## Features
+- can play a match against minmax algorithm
