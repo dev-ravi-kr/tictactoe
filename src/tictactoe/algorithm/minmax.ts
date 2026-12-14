@@ -1,4 +1,9 @@
-import { CellValues, MatchResults, Players, type CellValue } from "../types";
+import {
+  CellValues,
+  MatchResults,
+  PlayerTypes,
+  type CellValue,
+} from "../types";
 import { checkWinner } from "./checkWin";
 
 export default function minmax(
@@ -11,10 +16,10 @@ export default function minmax(
    * the algorithm also needs to know the current state of the game
    */
   const result = checkWinner(board);
-  if (result === Players.HUMAN) {
+  if (result === PlayerTypes.HUMAN) {
     return -10 + depth;
   }
-  if (result === Players.ALGORITHM) {
+  if (result === PlayerTypes.ALGORITHM) {
     return 10 - depth;
   }
   if (result === MatchResults.DRAW) {

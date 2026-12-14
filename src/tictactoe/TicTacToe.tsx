@@ -1,100 +1,74 @@
-import type React from "react";
+import React, { useContext } from "react";
 import Board from "./Board";
-import Cell from "./Cell";
-import { useState } from "react";
-import {
-  CellValues,
-  MatchStatuses,
-  Players,
-  type CellValue,
-  type MatchState,
-} from "./types";
-import { isMatchEnd } from "./algorithm/checkWin";
-import { findBestMove } from "./algorithm/minmax";
-
-const initialBoardState: CellValue[] = [
-  CellValues.EMPTY,
-  CellValues.EMPTY,
-  CellValues.EMPTY,
-  CellValues.EMPTY,
-  CellValues.EMPTY,
-  CellValues.EMPTY,
-  CellValues.EMPTY,
-  CellValues.EMPTY,
-  CellValues.EMPTY,
-];
+import MatchContextProvider from "./context/MatchContextProvider";
+import { PlayerContext, type PlayerContextType } from "./context/PlayerContext";
+import { CellValues, PlayerTypes } from "./types";
 
 export default function TicTacToe() {
-  const [state, setState] = useState<MatchState>({
-    board: initialBoardState,
-    turn: Players.HUMAN,
-    status: "CERATED",
-  });
+  const { player, switchPlayer, switchSymbol, symbol }: PlayerContextType =
+    useContext(PlayerContext);
 
-  const algorithmMove = () => {
-    if (state.status === MatchStatuses.ENDED) return;
-    if (state.turn !== Players.ALGORITHM) return;
+  const playerChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    e.preventDefault();
+    const { value } = e.target;
 
-    setState((prev) => {
-      const i = findBestMove(
-        prev.board.map((item) => item),
-        CellValues.NOT,
-      );
-      const b = prev.board.map((cell, index) => {
-        if (index === i && cell === CellValues.EMPTY) {
-          return CellValues.NOT;
-        }
-        return cell;
-      });
-      return {
-        board: b,
-        status: isMatchEnd(b),
-        turn: Players.HUMAN,
-      };
-    });
-  };
-
-  const humanMove = (i: number) => {
-    if (state.status === MatchStatuses.ENDED) return;
-    if (state.turn !== Players.HUMAN) return;
-    setState((prev) => {
-      let a = false;
-      const b = prev.board.map((cell, index) => {
-        if (index === i && cell === CellValues.EMPTY) {
-          a = true;
-          return CellValues.CROSS;
-        }
-        return cell;
-      });
-      if (!a) return prev;
-
-      return {
-        status: isMatchEnd(b),
-        board: b,
-        turn: Players.ALGORITHM,
-      };
-    });
-  };
-
-  const cells: React.ReactNode[] = state.board.map((cur, i) => {
-    return (
-      <Cell
-        key={i}
-        handler={
-          state.turn === Players.HUMAN
-            ? () => humanMove(i)
-            : () => algorithmMove()
-        }
-      >
-        {cur}
-      </Cell>
+    switchPlayer(
+      value === "ALGORITHM" ? PlayerTypes.ALGORITHM : PlayerTypes.HUMAN,
     );
-  });
+  };
+  const symbolChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    e.preventDefault();
+    const { value } = e.target;
+    switchSymbol(value === "CROSS" ? CellValues.CROSS : CellValues.NOT);
+  };
 
   return (
-    <div className="game">
-      <Board>{cells}</Board>
-      {state.status === MatchStatuses.ENDED && <h1>game end</h1>}
-    </div>
+    <MatchContextProvider>
+      <div>
+        <fieldset>
+          <legend>Play Against:</legend>
+          <label htmlFor="playerOptionOne">Algorithm</label>
+          <input
+            type="radio"
+            name="playerOptionOne"
+            checked={player === PlayerTypes.ALGORITHM}
+            value={PlayerTypes.ALGORITHM}
+            onChange={playerChange}
+          />
+          <label htmlFor="playerOptionTwo">Human</label>
+          <input
+            type="radio"
+            onChange={playerChange}
+            name="playerOptionTwo"
+            checked={player === PlayerTypes.HUMAN}
+            value={PlayerTypes.HUMAN}
+          />
+        </fieldset>
+      </div>
+      <div>
+        <fieldset>
+          <legend>Choose Symbol:</legend>
+          <label htmlFor="SymbolOptionOne">X</label>
+          <input
+            checked={symbol === CellValues.CROSS}
+            type="radio"
+            onChange={symbolChange}
+            name="SymbolOptionOne"
+            value={CellValues.CROSS}
+          />
+          <label htmlFor="SymbolOptionTwo">O</label>
+          <input
+            type="radio"
+            name="SymbolOptionTwo"
+            checked={symbol === CellValues.NOT}
+            onChange={symbolChange}
+            value={CellValues.NOT}
+          />
+        </fieldset>
+      </div>
+      <div className="game">
+        <Board />
+      </div>
+    </MatchContextProvider>
   );
 }

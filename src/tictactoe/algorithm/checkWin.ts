@@ -2,10 +2,10 @@ import {
   CellValues,
   MatchResults,
   MatchStatuses,
-  Players,
+  PlayerTypes,
   type CellValue,
   type MatchResult,
-  type Player,
+  type PlayerType,
 } from "../types";
 
 const winpatterns = [
@@ -19,14 +19,18 @@ const winpatterns = [
   [2, 4, 6],
 ];
 
-export function checkWinner(board: CellValue[]): Player | MatchResult | null {
+export function checkWinner(
+  board: CellValue[],
+): PlayerType | MatchResult | null {
   for (const [a, b, c] of winpatterns) {
     if (
       board[a] !== CellValues.EMPTY &&
       board[a] === board[b] &&
       board[b] === board[c]
     ) {
-      return board[a] === CellValues.CROSS ? Players.HUMAN : Players.ALGORITHM;
+      return board[a] === CellValues.CROSS
+        ? PlayerTypes.HUMAN
+        : PlayerTypes.ALGORITHM;
     }
   }
   return board.includes(CellValues.EMPTY) ? null : MatchResults.DRAW;

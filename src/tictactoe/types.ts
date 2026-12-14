@@ -1,5 +1,15 @@
-export const Players = { HUMAN: "HUMAN", ALGORITHM: "ALGORITHM" } as const;
-export type Player = (typeof Players)[keyof typeof Players];
+export const PlayerTypes = { HUMAN: "HUMAN", ALGORITHM: "ALGORITHM" } as const;
+export type PlayerType = (typeof PlayerTypes)[keyof typeof PlayerTypes];
+
+export interface Player {
+  id: string;
+  pType: PlayerType;
+  requestMove: (
+    board: CellValue[],
+    mark: CellValue,
+    signal: AbortSignal,
+  ) => Promise<number>;
+}
 
 export const CellValues = {
   EMPTY: "EMPTY",
@@ -23,7 +33,7 @@ export const MatchResults = {
 export type MatchResult = (typeof MatchResults)[keyof typeof MatchResults];
 
 export interface MatchState {
-  turn: Player;
+  turn: PlayerType;
   board: CellValue[];
   status: MatchStatus;
 }
