@@ -19,8 +19,8 @@ function boardState(history: number[]): CellValue[] {
 }
 
 export default function Board() {
-  const { symbol }: PlayerContextType = useContext(PlayerContext);
-  const match: MatchContextType = useContext(MatchContext);
+  const { symbol }: PlayerContextType = useContext(PlayerContext)!;
+  const match: MatchContextType = useContext(MatchContext)!;
   const cells = initialCellValues.map((_: CellValue, index: number) => {
     return (
       <Cell

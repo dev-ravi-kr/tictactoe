@@ -6,7 +6,6 @@ export interface MatchContextType {
   makeMove: (cellPosition: number) => void;
 }
 
-export const MatchContext = createContext<MatchContextType>({
-  moveHistory: [],
-  makeMove: (cellPosition: number) => {},
-});
+export const MatchContext = createContext<MatchContextType | undefined>(
+  undefined,
+);

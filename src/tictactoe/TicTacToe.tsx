@@ -6,7 +6,7 @@ import { CellValues, PlayerTypes } from "./types";
 
 export default function TicTacToe() {
   const { player, switchPlayer, switchSymbol, symbol }: PlayerContextType =
-    useContext(PlayerContext);
+    useContext(PlayerContext)!;
 
   const playerChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     e.preventDefault();
